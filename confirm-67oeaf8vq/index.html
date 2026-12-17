@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="format-detection" content="telephone=no">
+<title>採用ページ 公開前の最終確認｜おかもとこどもおとな歯科</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #ea5413;
+  --orange-soft: #fdf0e9;
+  --yellow-soft: #fff6cc;
+  --brown: #643e2f;
+  --brown-light: #8a776c;
+  --line: #e6dcd3;
+  --bg: #faf7f3;
+  --green: #2e7d4f;
+  --red: #c62828;
+  --red-soft: #fdecec;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--brown);
+  background: var(--bg);
+  padding-bottom: 88px;
+}
+a { color: var(--orange); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+/* ヘッダー */
+.hd { background: #fff; border-bottom: 4px solid var(--orange); padding: 20px 0 18px; }
+.hd__clinic { font-size: 14px; color: var(--brown-light); margin: 0; }
+.hd__title { font-size: 23px; line-height: 1.45; margin: 4px 0 0; font-weight: 700; }
+
+.intro { background: #fff; border-radius: 16px; padding: 18px 18px 8px; margin: 18px 0; border: 1px solid var(--line); }
+.intro p { margin: 0 0 12px; }
+.done { background: #eef7f1; color: var(--green); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.links { display: grid; gap: 10px; margin: 4px 0 14px; }
+.links a {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--yellow-soft); border: 2px solid #f1dc7a; border-radius: 12px;
+  padding: 12px 16px; text-decoration: none; color: var(--brown); font-weight: 700;
+}
+.links a span { font-size: 13px; font-weight: 500; color: var(--brown-light); }
+.howto { list-style: none; padding: 0; margin: 0 0 12px; font-size: 15px; }
+.howto li { padding-left: 1.9em; position: relative; margin-bottom: 4px; }
+.howto li b { position: absolute; left: 0; top: .2em; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center;
+  border-radius: 50%; background: var(--orange); color: #fff; font-size: 13px; }
+
+/* セクション見出し */
+.sec { margin: 30px 0 12px; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 19px; line-height: 1.5; }
+.sec small { display: block; font-size: 14px; font-weight: 500; }
+.sec--req { background: var(--orange); color: #fff; }
+.sec--opt { background: #e9e4de; color: var(--brown); }
+
+/* 質問カード */
+.q { background: #fff; border-radius: 16px; padding: 18px 16px 12px; margin-bottom: 14px; border: 2px solid transparent; box-shadow: 0 1px 3px rgba(100,62,47,.08); }
+.q--opt { background: #fdfcfa; }
+.q.is-error { border-color: var(--red); background: var(--red-soft); }
+.q__head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.q__no { flex: none; min-width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+.q--opt .q__no { background: var(--brown-light); }
+.q__title { font-weight: 700; font-size: 19px; line-height: 1.5; margin: 3px 0 0; }
+.q__state { margin-left: auto; flex: none; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-top: 6px; background: #eee; color: #888; }
+.q.is-answered .q__state { background: #e3f3e8; color: var(--green); }
+.q__note { font-size: 15px; margin: 0 0 10px; }
+.q__note ul { margin: 4px 0; padding-left: 1.2em; }
+.q__note .sub { font-size: 13.5px; color: var(--brown-light); }
+.q__err { display: none; color: var(--red); font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
+.q.is-error .q__err { display: block; }
+
+.part { margin: 12px 0 6px; }
+.part__label { font-weight: 700; font-size: 16px; margin: 0 0 6px; padding-left: 8px; border-left: 4px solid var(--orange); line-height: 1.4; }
+.q--opt .part__label { border-left-color: var(--brown-light); }
+
+/* 選択肢（ボタン形式） */
+.opts { display: grid; gap: 8px; }
+.opt { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span {
+  display: flex; align-items: center; gap: 12px; min-height: 54px;
+  padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff;
+  font-size: 17px; line-height: 1.5; transition: background .12s, border-color .12s;
+}
+.opt span::before {
+  content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid #c9b8ac; background: #fff; box-sizing: border-box;
+}
+.opt span b { flex: none; color: var(--brown-light); font-size: 15px; }
+.opt input:checked + span { border-color: var(--orange); background: var(--orange-soft); font-weight: 700; }
+.opt input:checked + span::before { border: 7px solid var(--orange); }
+.opt input:checked + span b { color: var(--orange); }
+.opt input:focus-visible + span { outline: 3px solid #f3a77f; outline-offset: 2px; }
+
+/* 記入欄 */
+.detail { margin: 8px 0 4px 14px; padding: 10px 12px; border-left: 3px solid var(--orange); background: #fffaf6; border-radius: 0 10px 10px 0; }
+.detail[hidden] { display: none; }
+.field-label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.5; }
+.field-label em { font-style: normal; font-size: 12px; color: #fff; background: var(--orange); border-radius: 4px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+.field-label i { font-style: normal; font-size: 12px; color: var(--brown-light); margin-left: 4px; }
+input[type=text], input[type=email], input[type=url], textarea {
+  width: 100%; font: inherit; font-size: 17px; color: var(--brown);
+  border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff;
+}
+textarea { min-height: 88px; resize: vertical; line-height: 1.6; }
+input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+.field-miss { border-color: var(--red) !important; background: #fff6f6 !important; }
+
+/* 送信 */
+.submit-area { margin: 28px 0 10px; }
+.btn {
+  display: block; width: 100%; border: none; border-radius: 14px; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 19px; padding: 16px; line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn--main { background: var(--orange); color: #fff; box-shadow: 0 4px 0 #b8400d; }
+.btn--main:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8400d; }
+.btn--copy { background: #06c755; color: #fff; box-shadow: 0 4px 0 #04913e; }
+.btn--copy:active { transform: translateY(2px); box-shadow: 0 2px 0 #04913e; }
+.btn small { display: block; font-size: 13px; font-weight: 500; }
+.submit-msg { color: var(--red); font-weight: 700; margin: 10px 0 0; }
+
+.result { background: #fff; border: 3px solid #06c755; border-radius: 16px; padding: 18px 16px; margin: 20px 0; }
+.result[hidden] { display: none; }
+.result h2 { font-size: 19px; margin: 0 0 8px; }
+.result ol { margin: 0 0 14px; padding-left: 1.4em; font-size: 15px; }
+#out { min-height: 320px; font-size: 15px; line-height: 1.65; background: #f8fbf9; }
+.copy-status { font-weight: 700; color: var(--green); min-height: 1.6em; margin: 10px 0 4px; text-align: center; }
+.copy-status.is-ng { color: var(--red); }
+.fallback { font-size: 14px; color: var(--brown-light); margin: 10px 0 0; }
+
+.foot { font-size: 13px; color: var(--brown-light); margin: 26px 0 0; }
+.reset { background: none; border: none; color: var(--brown-light); text-decoration: underline; font: inherit; font-size: 13px; padding: 4px 0; cursor: pointer; }
+
+/* 下部の進み具合 */
+.progress {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: rgba(255,255,255,.97); border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.progress__inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.progress__txt { font-size: 14px; line-height: 1.4; flex: 1; }
+.progress__txt strong { font-size: 18px; color: var(--orange); }
+.progress__bar { height: 6px; background: #eee; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.progress__bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .2s; }
+.progress a { flex: none; background: var(--orange); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 10px; padding: 9px 14px; }
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <p class="hd__clinic">おかもとこどもおとな歯科 様</p>
+    <h1 class="hd__title">採用ページ<br>公開前の最終確認</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p>お忙しいところ恐縮です。採用ページの公開前に、いくつか確認させてください。</p>
+    <p class="done">先日いただいた年間休日・残業・有給・研修費・産休育休の内容は、すでにページに反映しております。</p>
+    <p>ページ内の赤字【要確認】の箇所が、今回お伺いしたい部分です。</p>
+    <div class="links">
+      <a href="https://freehazamanet-dot.github.io/okamoto-recruit-pv-8f3k2/recruit/" target="_blank" rel="noopener">採用トップ<span>開く ›</span></a>
+      <a href="https://freehazamanet-dot.github.io/okamoto-recruit-pv-8f3k2/recruit/dh/" target="_blank" rel="noopener">歯科衛生士ページ<span>開く ›</span></a>
+    </div>
+    <ol class="howto">
+      <li><b>1</b>下の質問に、当てはまるものをタップしてお選びください。</li>
+      <li><b>2</b>最後の「回答をまとめる」を押すと、回答の文章ができます。</li>
+      <li><b>3</b>「コピーする」を押して、Messengerのグループに貼り付けて送信してください。</li>
+    </ol>
+  </section>
+
+  <noscript><p class="submit-msg">このページはJavaScriptを使用しています。表示されない場合は、お手数ですがMessengerで番号に沿ってご返信ください。</p></noscript>
+
+  <form id="form" novalidate autocomplete="off">
+    <h2 class="sec sec--req">公開前に必ずご確認いただきたいこと（1〜7）<small>すべてお答えいただくと「回答をまとめる」が使えます</small></h2>
+    <div id="req"></div>
+
+    <h2 class="sec sec--opt">分かる範囲で（8〜13・後日でも大丈夫です）<small>ご回答がない項目は、ページから外すか現行の表記のままで公開いたします。空欄のままでも送れます。</small></h2>
+    <div id="opt"></div>
+
+    <div class="q q--opt">
+      <div class="q__head"><div class="q__title">その他・ご連絡（任意）</div></div>
+      <textarea id="memo" placeholder="補足やご質問があればご記入ください"></textarea>
+    </div>
+
+    <div class="submit-area" id="submit-area">
+      <button type="submit" class="btn btn--main">回答をまとめる</button>
+      <p class="submit-msg" id="submit-msg" hidden></p>
+    </div>
+  </form>
+
+  <section class="result" id="result" hidden>
+    <h2>回答の文章ができました</h2>
+    <ol>
+      <li>下の「コピーする」を押してください。</li>
+      <li>Messengerのグループを開き、入力欄を長押しして「ペースト（貼り付け）」→ 送信してください。</li>
+    </ol>
+    <textarea id="out" aria-label="回答の文章"></textarea>
+    <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    <button type="button" class="btn btn--copy" id="copy">コピーする</button>
+    <p class="fallback">コピーできない場合は、上の枠内の文章を長押しして「すべてを選択」→「コピー」でもコピーできます。文章は直接書き直すこともできます。</p>
+  </section>
+
+  <p class="foot">
+    このページで選んだ内容は、どこにも自動送信されません（お使いの端末の中にだけ一時保存され、閉じても選んだ内容は残ります）。<br>
+    1〜7のご回答がそろい次第、公開の作業に入らせていただきます。<br>
+    <button type="button" class="reset" id="reset">選んだ内容をすべて消す</button>
+  </p>
+</main>
+
+<div class="progress" id="progress">
+  <div class="progress__inner">
+    <div class="progress__txt">必須の質問 <strong id="prog-n">0</strong> / 7 回答済み
+      <div class="progress__bar"><i id="prog-bar"></i></div>
+    </div>
+    <a href="#submit-area" id="prog-go">まとめる ↓</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DH_URL = "https://freehazamanet-dot.github.io/okamoto-recruit-pv-8f3k2/recruit/dh/";
+  var STORE_KEY = "okamoto-recruit-confirm-2026-12";
+
+  // detail: 選んだときに出る記入欄 / req: 必須の質問で、その選択肢を選んだら記入も必須
+  var Q = [
+    { no: 1, title: "給与", required: true,
+      note: "現在の採用ページの金額をそのまま載せています。" +
+        "<ul><li>歯科衛生士 正社員：月給25万〜30万円（新卒24万円〜）、昇給年1回・賞与年2回</li>" +
+        "<li>歯科衛生士 パート：時給1,300〜1,700円</li>" +
+        "<li>歯科医師 パート・非常勤：時給3,500〜4,000円</li></ul>",
+      parts: [{ key: "q1", opts: [
+        { v: "a", t: "すべて現行どおり" },
+        { v: "b", t: "変更あり", detail: { label: "職種と金額をご記入ください（募集を終えている職種があればそれも）", multi: true, req: true } }
+      ] }] },
+    { no: 2, title: "契約期間", required: true,
+      note: "<span class=\"sub\">※2と3は、求人に明示が必要な項目のためお伺いしております。</span>",
+      parts: [
+        { key: "q2s", label: "正社員", opts: [
+          { v: "a", t: "期間の定めなし" },
+          { v: "b", t: "期間の定めあり", detail: { label: "期間と更新の上限をご記入ください", req: true } }
+        ] },
+        { key: "q2p", label: "パート", opts: [
+          { v: "a", t: "期間の定めなし" },
+          { v: "b", t: "期間の定めあり", detail: { label: "期間と更新の上限をご記入ください", ph: "例：1年ごとの更新・上限なし", req: true } }
+        ] }
+      ] },
+    { no: 3, title: "業務内容・勤務場所の変更の範囲（全職種）", required: true,
+      parts: [{ key: "q3", opts: [
+        { v: "a", t: "変更なし（入職時と同じ業務・当院のみ）" },
+        { v: "b", t: "変更の可能性あり", detail: { label: "範囲をご記入ください", ph: "例：訪問歯科で院外に出る など", multi: true, req: true } }
+      ] }] },
+    { no: 4, title: "応募・お問い合わせの受付方法", required: true,
+      parts: [
+        { key: "q4", label: "受付方法", opts: [
+          { v: "a", t: "お電話のみ" },
+          { v: "b", t: "お電話＋応募フォーム", detail: { label: "通知を受け取るメールアドレス", type: "email", note: "フォームはこちらで用意いたします。", req: true } },
+          { v: "c", t: "お電話＋LINE", detail: { label: "LINEのURL", type: "url", ph: "https://lin.ee/...", req: true } }
+        ] },
+        { key: "q4t", label: "お電話の受付時間", opts: [
+          { v: "a", t: "診療時間内ならいつでも" },
+          { v: "b", t: "時間を指定", detail: { label: "受付時間をご記入ください", ph: "例：平日14時〜17時", req: true } }
+        ] }
+      ] },
+    { no: 5, title: "医院見学", required: true,
+      parts: [{ key: "q5", opts: [
+        { v: "a", t: "受け付ける", detail: { label: "曜日・時間帯のご希望（あれば）", ph: "例：平日の昼休み" } },
+        { v: "b", t: "受け付けない（面接のみ）" }
+      ] }] },
+    { no: 6, title: "スタッフの声（3名）のご本人確認", required: true,
+      note: "歯科衛生士ページの「先輩衛生士の声」に、アンケートにご回答いただいた<b>衛生士歴2年目・13年目・26年目</b>の方のインタビューを掲載予定です。" +
+        "お名前は載せず「衛生士歴○年目」の表記のみです。採用トップにも、一部を短く抜粋して載せています。<br>" +
+        "<a href=\"" + DH_URL + "\" target=\"_blank\" rel=\"noopener\">歯科衛生士ページ</a>で文面をご本人にご確認いただけますでしょうか。<br>" +
+        "<span class=\"sub\">※手書きから補って読んだ箇所：2年目の方「口腔内写真の撮影」（原文「口写」）、26年目の方「助けられる存在でいたいです」「相談したりできる関係です」（用紙の端が切れていたため）</span>",
+      parts: [{ key: "q6", opts: [
+        { v: "a", t: "3名とも、この内容で掲載OK" },
+        { v: "b", t: "修正あり", detail: { label: "どなたの・どの箇所か、修正内容をご記入ください", ph: "例：13年目の方「○○」→「○○」", multi: true, req: true } },
+        { v: "c", t: "掲載を控えたい方がいる", detail: { label: "どなたか（○年目）をご記入ください", req: true } }
+      ] }] },
+    { no: 7, title: "3名の顔写真", required: true,
+      note: "<span class=\"sub\">顔写真・顔が写らない写真の場合は、スマホで撮影したものをMessengerのグループにお送りいただければ大丈夫です。写真が揃うまでは写真なしで先に公開し、届き次第差し替えることもできます。</span>",
+      parts: [{ key: "q7", opts: [
+        { v: "a", t: "顔写真を掲載する" },
+        { v: "b", t: "顔が写らない写真にする（後ろ姿・手元など）" },
+        { v: "c", t: "写真は載せない" }
+      ] }] },
+
+    { no: 8, title: "土曜日の勤務（第4土曜の矯正日を含む）",
+      parts: [{ key: "q8", opts: [
+        { v: "a", t: "交代制", detail: { label: "月に何回程度ですか", ph: "例：月2回程度" } },
+        { v: "b", t: "原則全員出勤" },
+        { v: "c", t: "その他", detail: { label: "内容をご記入ください" } }
+      ] }] },
+    { no: 9, title: "スタッフ用駐車場",
+      parts: [{ key: "q9", opts: [
+        { v: "a", t: "あり（無料）" },
+        { v: "b", t: "あり（有料）" },
+        { v: "c", t: "なし" }
+      ] }] },
+    { no: 10, title: "患者さん向けの託児（保育士）を、スタッフのお子さんも利用できるか",
+      parts: [{ key: "q10", opts: [
+        { v: "a", t: "利用できる", detail: { label: "条件があればご記入ください" } },
+        { v: "b", t: "利用できない" }
+      ] }] },
+    { no: 11, title: "パートの勤務条件",
+      parts: [
+        { key: "q11", label: "扶養内での勤務", opts: [
+          { v: "a", t: "可" },
+          { v: "b", t: "不可" }
+        ] },
+        { key: "q11m", label: "最低勤務日数・時間の目安", text: { ph: "例：週2日・1日4時間〜" } }
+      ] },
+    { no: 12, title: "時短勤務・正社員⇔パートの切り替え",
+      parts: [{ key: "q12", opts: [
+        { v: "a", t: "どちらも相談可" },
+        { v: "b", t: "時短勤務のみ相談可" },
+        { v: "c", t: "その他", detail: { label: "内容をご記入ください" } }
+      ] }] },
+    { no: 13, title: "交通費",
+      parts: [
+        { key: "q13", label: "正社員（現行「全額支給」）の上限", opts: [
+          { v: "a", t: "上限なし" },
+          { v: "b", t: "上限あり", detail: { label: "月の上限額", ph: "例：月2万円" } }
+        ] },
+        { key: "q13p", label: "パートの支給条件（上限など）", text: { ph: "例：全額支給・上限月1万円" } }
+      ] }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; });
+  }
+  function fieldHTML(id, d) {
+    var ph = d.ph ? " placeholder=\"" + esc(d.ph) + "\"" : "";
+    if (d.multi) return "<textarea id=\"" + id + "\" name=\"" + id + "\"" + ph + "></textarea>";
+    var type = d.type || "text";
+    var im = type === "email" ? " inputmode=\"email\" autocapitalize=\"off\"" : type === "url" ? " inputmode=\"url\" autocapitalize=\"off\"" : "";
+    return "<input type=\"" + type + "\" id=\"" + id + "\" name=\"" + id + "\"" + ph + im + ">";
+  }
+
+  // ---- 描画 ----
+  Q.forEach(function (q) {
+    var h = "<div class=\"q" + (q.required ? "" : " q--opt") + "\" id=\"card-" + q.no + "\">";
+    h += "<div class=\"q__head\"><div class=\"q__no\">" + q.no + "</div><div class=\"q__title\">" + esc(q.title) + "</div>" +
+      "<div class=\"q__state\">" + (q.required ? "未回答" : "任意") + "</div></div>";
+    if (q.note) h += "<div class=\"q__note\">" + q.note + "</div>";
+    h += "<p class=\"q__err\">選択・ご記入がまだの箇所があります</p>";
+    q.parts.forEach(function (p) {
+      h += "<div class=\"part\">";
+      if (p.label) h += "<p class=\"part__label\">" + esc(p.label) + "</p>";
+      if (p.text) {
+        h += fieldHTML(p.key, p.text);
+      } else {
+        h += "<div class=\"opts\" role=\"radiogroup\"" + (p.label ? " aria-label=\"" + esc(p.label) + "\"" : "") + ">";
+        p.opts.forEach(function (o) {
+          h += "<label class=\"opt\"><input type=\"radio\" name=\"" + p.key + "\" value=\"" + o.v + "\">" +
+            "<span><b>" + o.v + "</b>" + esc(o.t) + "</span></label>";
+          if (o.detail) {
+            var did = p.key + "_" + o.v + "_d";
+            h += "<div class=\"detail\" data-for=\"" + p.key + "=" + o.v + "\" hidden>" +
+              (o.detail.note ? "<p class=\"q__note\">" + esc(o.detail.note) + "</p>" : "") +
+              "<label class=\"field-label\" for=\"" + did + "\">" + esc(o.detail.label) +
+              (o.detail.req ? "<em>必須</em>" : "<i>任意</i>") + "</label>" + fieldHTML(did, o.detail) + "</div>";
+          }
+        });
+        h += "</div>";
+      }
+      h += "</div>";
+    });
+    h += "</div>";
+    document.getElementById(q.required ? "req" : "opt").insertAdjacentHTML("beforeend", h);
+  });
+
+  var form = document.getElementById("form");
+
+  function radioVal(key) {
+    var el = form.querySelector("input[name=\"" + key + "\"]:checked");
+    return el ? el.value : "";
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+  // 各質問の状態を確認（missing: 埋まっていない入力要素のリスト）
+  function checkQ(q) {
+    var missing = [], any = false;
+    q.parts.forEach(function (p) {
+      if (p.text) { if (val(p.key)) any = true; return; }
+      var v = radioVal(p.key);
+      if (!v) { if (q.required) missing.push({ radio: p.key }); return; }
+      any = true;
+      p.opts.forEach(function (o) {
+        if (o.v === v && o.detail && o.detail.req && q.required) {
+          var did = p.key + "_" + o.v + "_d";
+          if (!val(did)) missing.push({ field: did });
+        }
+      });
+    });
+    return { missing: missing, any: any, complete: q.required ? missing.length === 0 : any };
+  }
+
+  function refresh() {
+    // 記入欄の表示切り替え
+    Array.prototype.forEach.call(document.querySelectorAll(".detail"), function (d) {
+      var kv = d.getAttribute("data-for").split("=");
+      d.hidden = radioVal(kv[0]) !== kv[1];
+    });
+    var n = 0;
+    Q.forEach(function (q) {
+      var r = checkQ(q), card = document.getElementById("card-" + q.no);
+      card.classList.toggle("is-answered", r.complete);
+      card.querySelector(".q__state").textContent = r.complete ? "回答済み" : (q.required ? "未回答" : "任意");
+      if (q.required && r.complete) { n++; card.classList.remove("is-error"); }
+      if (!q.required && r.any) card.querySelector(".q__state").textContent = "回答済み";
+    });
+    document.getElementById("prog-n").textContent = n;
+    document.getElementById("prog-bar").style.width = (n / 7 * 100) + "%";
+    return n;
+  }
+
+  // ---- 端末内への一時保存 ----
+  function save() {
+    try {
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name && el.id !== "memo") return;
+        if (el.type === "radio") { if (el.checked) data[el.name] = el.value; }
+        else if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") data[el.id] = el.value;
+      });
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (e) { /* 保存できなくても動作は続ける */ }
+  }
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      Object.keys(data).forEach(function (k) {
+        var radios = form.querySelectorAll("input[type=radio][name=\"" + k + "\"]");
+        if (radios.length) {
+          Array.prototype.forEach.call(radios, function (r) { r.checked = (r.value === data[k]); });
+          return;
+        }
+        var el = document.getElementById(k);
+        if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT")) el.value = data[k];
+      });
+    } catch (e) {}
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target.classList) e.target.classList.remove("field-miss");
+    refresh(); save();
+  });
+  form.addEventListener("input", function (e) {
+    if (e.target.classList) e.target.classList.remove("field-miss");
+    refresh(); save();
+  });
+
+  // ---- 回答テキストの生成 ----
+  function partText(p) {
+    if (p.text) {
+      var t = val(p.key);
+      return (p.label ? p.label + "：" : "") + (t || "未回答");
+    }
+    var v = radioVal(p.key);
+    if (!v) return (p.label ? p.label + "：" : "") + "未回答";
+    var o = p.opts.filter(function (x) { return x.v === v; })[0];
+    var s = (p.label ? p.label + "：" : "") + o.v + " " + o.t;
+    if (o.detail) {
+      var d = val(p.key + "_" + o.v + "_d");
+      if (d) s += "（" + d.replace(/\s*\n\s*/g, "／") + "）";
+    }
+    return s;
+  }
+  function buildText() {
+    var lines = ["採用ページ 最終確認の回答です。", "", "【公開前に必ずご確認いただきたいこと】"];
+    Q.forEach(function (q) {
+      if (q.no === 8) lines.push("", "【分かる範囲で（後日可）】");
+      var r = checkQ(q);
+      if (!q.required && !r.any) { lines.push(q.no + ". " + q.title + "：未回答"); return; }
+      if (q.parts.length === 1 && !q.parts[0].label) {
+        lines.push(q.no + ". " + q.title + "：" + partText(q.parts[0]));
+      } else {
+        lines.push(q.no + ". " + q.title);
+        q.parts.forEach(function (p) { lines.push("　・" + partText(p)); });
+      }
+    });
+    var memo = val("memo");
+    if (memo) lines.push("", "【その他・ご連絡】", memo);
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    refresh();
+    var first = null, missCount = 0;
+    Q.forEach(function (q) {
+      if (!q.required) return;
+      var r = checkQ(q), card = document.getElementById("card-" + q.no);
+      card.classList.toggle("is-error", !r.complete);
+      r.missing.forEach(function (m) {
+        if (m.field) document.getElementById(m.field).classList.add("field-miss");
+      });
+      if (!r.complete) { missCount++; if (!first) first = card; }
+    });
+    var msg = document.getElementById("submit-msg");
+    if (first) {
+      msg.hidden = false;
+      msg.textContent = "必須（1〜7）でまだの項目が " + missCount + " つあります。赤い枠の質問をご確認ください。";
+      document.getElementById("result").hidden = true;
+      first.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    msg.hidden = true;
+    var out = document.getElementById("out");
+    out.value = buildText();
+    document.getElementById("copy-status").textContent = "";
+    var res = document.getElementById("result");
+    res.hidden = false;
+    out.style.height = "auto";
+    out.style.height = (out.scrollHeight + 6) + "px";
+    res.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ---- コピー ----
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0"; ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showCopy(ok) {
+    var st = document.getElementById("copy-status");
+    st.classList.toggle("is-ng", !ok);
+    st.textContent = ok ? "コピーしました。Messengerに貼り付けて送信してください。"
+      : "うまくコピーできませんでした。上の文章を長押しして「すべてを選択」→「コピー」をお試しください。";
+  }
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("out").value;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { showCopy(true); }, function () { showCopy(legacyCopy(text)); });
+    } else {
+      showCopy(legacyCopy(text));
+    }
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("選んだ内容・記入した内容をすべて消します。よろしいですか？")) return;
+    form.reset();
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll(".is-error"), function (c) { c.classList.remove("is-error"); });
+    document.getElementById("result").hidden = true;
+    document.getElementById("submit-msg").hidden = true;
+    refresh();
+    window.scrollTo(0, 0);
+  });
+
+  load();
+  refresh();
+})();
+</script>
+</body>
+</html>
