@@ -1,0 +1,102 @@
+/* 矯正料金プレビュー用の追加スタイル（本番テーマの style.min.css に上乗せ） */
+
+/* プレビュー表示 */
+.pv-badge {
+  position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 9999;
+  max-width: 34rem; padding: 1.2rem 1.4rem; border-radius: 1.2rem;
+  background: rgba(37, 23, 22, .88); color: #fff;
+  font-size: 1.3rem; line-height: 1.6; letter-spacing: .02em;
+  box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.2);
+}
+.pv-badge span { display: block; font-weight: 500; font-size: 1.2rem; margin-top: .4rem; opacity: .9; }
+.pv-badge b { color: #ffe200; }
+.pv-badge a { color: #ffe200; margin-top: .6rem; text-decoration: underline; font-size: 1.2rem; display: inline-block; }
+
+/* 差し替え箇所の印 */
+.pv-add { position: relative; outline: .2rem dashed rgba(234, 84, 19, .55); outline-offset: .8rem; border-radius: .4rem; }
+.pv-add::before {
+  content: attr(data-label); position: absolute; top: -2.2rem; right: 0; z-index: 5;
+  background: #ea5413; color: #fff; font-size: 1.2rem; line-height: 1; padding: .6rem 1rem; border-radius: 99rem;
+}
+
+/* 矯正治療の欄 */
+.pv-ortho__lead { margin-top: 2.4rem; line-height: 1.9; }
+.pv-ortho__sub {
+  margin-top: 4rem; color: #ea5413; font-size: 2rem; line-height: 1.5;
+  padding-left: 1.4rem; border-left: .5rem solid #ea5413;
+}
+.pv-ortho__lead + .pv-ortho__sub { margin-top: 2.4rem; }
+.pv-ortho__sub2 { margin-top: 2.4rem; color: #ea5413; font-size: 1.7rem; }
+.pv-ortho__sub + .c-column__wrap,
+.pv-ortho__sub2 + .c-column__wrap { margin-top: 1.2rem; }
+.pv-ortho__table { padding: 3.2rem 4.8rem; }
+.pv-ortho__table td.pv-price { white-space: nowrap; font-weight: 700; }
+.pv-ortho__note {
+  margin-top: 1.6rem; background: #fff6cc; border-radius: 1.6rem;
+  padding: 1.6rem 2rem; line-height: 1.9; font-size: 1.5rem;
+}
+
+/* 矯正担当医 */
+.pv-doctor {
+  margin-top: 4rem; background: #fff; border-radius: 2.4rem; padding: 2.8rem 4.8rem;
+  border: .2rem solid #ea5413;
+}
+.pv-doctor__label {
+  display: inline-block; background: #ea5413; color: #fff; border-radius: 99rem;
+  font-size: 1.4rem; padding: .3rem 1.4rem; letter-spacing: .1em;
+}
+.pv-doctor__name { font-size: 2.4rem; margin-top: 1rem; letter-spacing: .1em; }
+.pv-doctor__career { margin-top: .6rem; line-height: 1.8; font-size: 1.5rem; }
+
+/* 要確認の枠（本番には載せない） */
+.pv-confirms { margin-top: 4rem; display: grid; gap: 1.6rem; }
+.pv-confirm {
+  border: .2rem dashed #251716; border-radius: 1.6rem; padding: 1.6rem 2rem;
+  background: repeating-linear-gradient(-45deg, #fffdf2, #fffdf2 1rem, #fff6cc 1rem, #fff6cc 2rem);
+}
+.pv-confirm__label {
+  display: inline-block; background: #251716; color: #ffe200; border-radius: 99rem;
+  font-size: 1.2rem; line-height: 1; padding: .5rem 1rem;
+}
+.pv-confirm__title { margin-top: .8rem; font-size: 1.7rem; }
+.pv-confirm__body { margin-top: .4rem; font-size: 1.4rem; line-height: 1.8; font-weight: 500; }
+
+@media (width <= 768px) {
+  .pv-badge { display: none; }
+  .pv-add { outline-offset: .4rem; }
+  .pv-add::before { font-size: 1rem; top: -1.8rem; }
+  .pv-ortho__sub { font-size: 1.7rem; margin-top: 3.2rem; }
+  .pv-ortho__sub2 { font-size: 1.5rem; }
+  .pv-add::before { left: 0; right: auto; }
+  /* スマホ：見出し行を隠し、「項目名＋金額」を1行、備考をその下に */
+  .pv-ortho__table { padding: .8rem 1.6rem; }
+  .pv-ortho__table thead { display: none; }
+  .pv-ortho__table tbody, .pv-ortho__table tr { display: block; }
+  .pv-ortho__table tr {
+    display: grid; grid-template-columns: 1fr auto; column-gap: 1.2rem; align-items: baseline;
+    padding: 1.4rem 0;
+  }
+  .pv-ortho__table tr:last-child { border-bottom: 0; }
+  .pv-ortho__table td { padding: 0 !important; width: auto !important; }
+  .pv-ortho__table td.pv-price { white-space: nowrap; text-align: right; color: #ea5413; }
+  .pv-ortho__table td:nth-of-type(3) { grid-column: 1 / -1; font-size: 1.3rem; margin-top: .4rem; opacity: .85; }
+  .pv-ortho__table td:nth-of-type(3):empty { display: none; }
+  .pv-ortho__note { font-size: 1.4rem; padding: 1.2rem 1.4rem; }
+  .pv-doctor { padding: 2rem 1.6rem; border-radius: 1.6rem; }
+  .pv-doctor__name { font-size: 2rem; }
+  .pv-doctor__career { font-size: 1.4rem; }
+  .pv-confirm { padding: 1.2rem 1.4rem; }
+  .pv-confirm__title { font-size: 1.5rem; }
+  .pv-confirm__body { font-size: 1.3rem; }
+}
+
+/* スマホ：固定の案内の代わりにメイン画像の直下へ同じ案内を置く */
+.pv-note-inline { display: none; }
+@media (width <= 768px) {
+  .pv-note-inline {
+    display: block; margin: 1.6rem 1.8rem 0; padding: 1rem 1.2rem; border-radius: 1rem;
+    background: #251716; color: #fff; font-size: 1.2rem; line-height: 1.6;
+  }
+  .pv-note-inline b { color: #ffe200; }
+  .pv-note-inline a { color: #ffe200; text-decoration: underline; margin-top: .4rem; display: inline-block; }
+}
