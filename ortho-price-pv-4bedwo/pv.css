@@ -36,18 +36,6 @@
   padding: 1.6rem 2rem; line-height: 1.9; font-size: 1.5rem;
 }
 
-/* 矯正担当医 */
-.pv-doctor {
-  margin-top: 4rem; background: #fff; border-radius: 2.4rem; padding: 2.8rem 4.8rem;
-  border: .2rem solid #ea5413;
-}
-.pv-doctor__label {
-  display: inline-block; background: #ea5413; color: #fff; border-radius: 99rem;
-  font-size: 1.4rem; padding: .3rem 1.4rem; letter-spacing: .1em;
-}
-.pv-doctor__name { font-size: 2.4rem; margin-top: 1rem; letter-spacing: .1em; }
-.pv-doctor__career { margin-top: .6rem; line-height: 1.8; font-size: 1.5rem; }
-
 /* 要確認の枠（本番には載せない） */
 .pv-confirms { margin-top: 4rem; display: grid; gap: 1.6rem; }
 .pv-confirm {
@@ -82,9 +70,6 @@
   .pv-ortho__table td:nth-of-type(3) { grid-column: 1 / -1; font-size: 1.3rem; margin-top: .4rem; opacity: .85; }
   .pv-ortho__table td:nth-of-type(3):empty { display: none; }
   .pv-ortho__note { font-size: 1.4rem; padding: 1.2rem 1.4rem; }
-  .pv-doctor { padding: 2rem 1.6rem; border-radius: 1.6rem; }
-  .pv-doctor__name { font-size: 2rem; }
-  .pv-doctor__career { font-size: 1.4rem; }
   .pv-confirm { padding: 1.2rem 1.4rem; }
   .pv-confirm__title { font-size: 1.5rem; }
   .pv-confirm__body { font-size: 1.3rem; }
@@ -99,4 +84,42 @@
   }
   .pv-note-inline b { color: #ffe200; }
   .pv-note-inline a { color: #ffe200; text-decoration: underline; margin-top: .4rem; display: inline-block; }
+}
+
+/* 2026-12-24夜の版で追加 */
+.pv-ortho__lead2 { margin-top: 1.2rem; line-height: 1.9; }
+.pv-ortho__sub2 { margin-top: 2.8rem; }
+.pv-confirm { margin-top: 1.6rem; }
+.pv-confirms .pv-confirm { margin-top: 0; }
+.pv-confirm__body p + p, .pv-confirm__body ul + p, .pv-confirm__body p + ul { margin-top: .6rem; }
+.pv-confirm__body ul { padding-left: 1.4em; list-style: disc; }
+.pv-confirm__body li { margin-top: .3rem; }
+.pv-confirm__body b { color: #ea5413; }
+
+/* 小児矯正ページの文面案（料金表ページには載せない） */
+.pv-textfix {
+  margin-top: 4rem; border: .2rem dashed #251716; border-radius: 1.6rem; padding: 2rem 2.4rem; background: #fff;
+}
+.pv-textfix__label {
+  display: inline-block; background: #251716; color: #ffe200; border-radius: 99rem;
+  font-size: 1.3rem; line-height: 1.4; padding: .5rem 1.2rem;
+}
+.pv-textfix__where { margin-top: 2rem; font-size: 1.6rem; color: #ea5413; }
+.pv-textfix__before, .pv-textfix__after {
+  margin-top: .8rem; padding: 1.2rem 1.4rem 1.2rem 5.2rem; position: relative;
+  border-radius: 1rem; font-size: 1.4rem; line-height: 1.8; font-weight: 500;
+}
+.pv-textfix__before { background: #f3f0ee; color: #7a6a64; text-decoration: line-through; text-decoration-color: rgba(122,106,100,.5); }
+.pv-textfix__after { background: #fff6cc; }
+.pv-textfix__before span, .pv-textfix__after span {
+  position: absolute; left: 1.2rem; top: 1.2rem; text-decoration: none; display: inline-block;
+  font-size: 1.1rem; line-height: 1; padding: .5rem .6rem; border-radius: .4rem; color: #fff; background: #9a8a84;
+}
+.pv-textfix__after span { background: #ea5413; }
+.pv-textfix__memo { margin-top: 1.2rem; font-size: 1.3rem; font-weight: 500; }
+@media (width <= 768px) {
+  .pv-textfix { padding: 1.4rem 1.4rem; }
+  .pv-textfix__where { font-size: 1.4rem; }
+  .pv-textfix__before, .pv-textfix__after { font-size: 1.3rem; padding: 1rem 1rem 1rem 4.4rem; }
+  .pv-textfix__before span, .pv-textfix__after span { left: .8rem; top: 1rem; }
 }

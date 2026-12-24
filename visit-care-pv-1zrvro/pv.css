@@ -122,3 +122,31 @@
   .pv-note-inline b { color: #ffe200; }
   .pv-note-inline a { color: #ffe200; text-decoration: underline; margin-top: .4rem; }
 }
+
+/* 2026-12-24夜：研修表記の変更箇所の目印 */
+mark.pv-chg { background: linear-gradient(transparent 55%, rgba(255, 226, 0, .85) 55%); color: inherit; padding: 0 .1em; }
+
+/* 2026-12-24夜：お問い合わせ欄（Web予約を外して電話のみ） */
+.c-cta__link-box.pv-cta-tel { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+.c-cta__link-box.pv-cta-tel .c-cta__link-item { width: auto; min-width: 32rem; }
+.pv-cta-tel__text { text-align: center; line-height: 1.9; font-size: 1.6rem; }
+.pv-cta-tel__text span { font-size: 1.4rem; opacity: .85; }
+@media (width <= 768px) {
+  .c-cta__link-box.pv-cta-tel { gap: 1.4rem; }
+  .c-cta__link-box.pv-cta-tel .c-cta__link-item { min-width: 0; width: 100%; }
+  .pv-cta-tel__text { font-size: 1.4rem; text-align: left; }
+  .pv-cta-tel__text span { font-size: 1.2rem; }
+}
+/* 下部固定バー：Web予約 → 電話（ボタンの見た目は既存のまま、アイコンを白に） */
+.pv-fixed-tel img { filter: brightness(0) invert(1); }
+/* ラベルと重ならないよう上に余白、注記は折り返す */
+.c-cta__link-box.pv-cta-tel { padding-top: 4.4rem; }
+.pv-cta-tel__text { max-width: 100%; overflow-wrap: anywhere; }
+.pv-cta-tel__text span { display: inline-block; margin-top: .4rem; }
+@media (width <= 768px) {
+  .c-cta__link-box.pv-cta-tel { padding-top: 4rem; }
+  .pv-cta-tel .pv-add::before, .c-cta__link-box.pv-cta-tel::before { left: .8rem; right: .8rem; text-align: center; white-space: normal; line-height: 1.4; }
+}
+@media (width <= 768px) {
+  .c-cta__link-box.pv-cta-tel { padding-bottom: 4rem; }
+}
