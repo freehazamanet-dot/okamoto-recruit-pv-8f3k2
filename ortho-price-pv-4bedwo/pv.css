@@ -123,3 +123,23 @@
   .pv-textfix__before, .pv-textfix__after { font-size: 1.3rem; padding: 1rem 1rem 1rem 4.4rem; }
   .pv-textfix__before span, .pv-textfix__after span { left: .8rem; top: 1rem; }
 }
+/* 2026-12-25：案B（担当）・装置の一言・確定文の枠 */
+.pv-ortho__who { display: inline-block; margin-left: .8em; padding: .2em .8em; border-radius: 999px; background: #ea5413; color: #fff; font-size: 1.3rem; vertical-align: .15em; letter-spacing: .05em; }
+.pv-ortho__device { margin-top: .8rem; font-size: 1.5rem; line-height: 1.8; font-weight: 500; }
+.pv-ortho__device + .c-column__wrap { margin-top: 1.2rem; }
+.pv-textfix__lead { margin-top: 1rem; font-size: 1.4rem; font-weight: 500; }
+.pv-textfix__fixed { margin-top: .8rem; padding: 1.2rem 1.4rem; border-radius: 8px; background: #fff6cc; line-height: 1.9; font-size: 1.5rem; }
+.pv-textfix__fixed span { display: inline-block; margin-right: .6em; padding: .1em .7em; border-radius: 4px; background: #ea5413; color: #fff; font-size: 1.2rem; vertical-align: .1em; }
+.pv-textfix__small { margin-top: .6rem; font-size: 1.25rem; color: #7a6a64; line-height: 1.7; }
+.pv-textfix__list { margin-top: .8rem; display: grid; gap: .8rem; }
+.pv-textfix__list li { padding: 1rem 1.4rem; border-radius: 8px; background: #fff; line-height: 1.9; font-size: 1.4rem; }
+.pv-textfix__list b { color: #ea5413; font-size: 1.3rem; }
+.pv-textfix__list del { color: #7a6a64; text-decoration-color: rgba(122,106,100,.7); }
+.pv-textfix__list ins { text-decoration: none; margin-left: .3em; padding: 0 .25em; background: #fff6cc; color: #ea5413; font-weight: 700; }
+.pv-textfix__list ins::before { content: "→ "; color: #7a6a64; font-weight: 500; }
+@media (max-width: 767px) {
+  .pv-ortho__who { font-size: 1.15rem; margin-left: .5em; }
+  .pv-ortho__device { font-size: 1.35rem; }
+  .pv-textfix__fixed { font-size: 1.35rem; padding: 1rem 1.1rem; }
+  .pv-textfix__list li { font-size: 1.3rem; padding: .9rem 1.1rem; }
+}

@@ -150,3 +150,5 @@ mark.pv-chg { background: linear-gradient(transparent 55%, rgba(255, 226, 0, .85
 @media (width <= 768px) {
   .c-cta__link-box.pv-cta-tel { padding-bottom: 4rem; }
 }
+/* 2026-12-25：円形の文字入りロゴ（縦長 590x747） */
+.pv-mark__img { height: auto; }
